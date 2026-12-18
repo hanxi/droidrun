@@ -265,7 +265,7 @@ class AndroidSSHDriver(DeviceDriver):
     async def start_app(self, package: str, activity: Optional[str] = None) -> str:
         await self.ensure_connected()
         try:
-            logger.debug(f"Starting app {package} with activity {activity}")
+            logger.info(f"Starting app {package} with activity {activity}")
             if not activity:
                 dumpsys_output = self.device.shell(
                     f"cmd package resolve-activity --brief {package}"
@@ -277,7 +277,7 @@ class AndroidSSHDriver(DeviceDriver):
                     )
                 activity = lines[1].split("/")[1]
 
-            logger.debug(f"Activity: {activity}")
+            logger.info(f"Activity: {activity}")
             self.device.app_start(package, activity)
             logger.debug(f"App started: {package} with activity {activity}")
             return f"App started: {package} with activity {activity}"
